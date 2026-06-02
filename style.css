@@ -1,0 +1,218 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #102841;
+  color: #102813;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px 40px 20px;
+}
+
+.secao-modulo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 30px;
+  width: 100%;
+}
+
+.menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.menu b {
+  color: #102841;
+  font-size: 1.2rem;
+}
+
+.menu nav {
+  display: flex;
+  gap: 15px;
+}
+
+.menu nav a {
+  text-decoration: none;
+  color: #102841;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.menu nav a:hover,
+.menu nav a.active {
+  color: #ffffff;
+  background: #007bc4;
+}
+
+.pagina {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.login-logo {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.login-form,
+.formulario,
+.input-livro {
+  display: grid;
+  gap: 18px;
+  width: 100%;
+}
+
+.input input,
+.input-livro input,
+.input-livro select {
+  width: 100%;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 1rem;
+  color: #102813;
+  outline: none;
+}
+
+.input input:focus,
+.input-livro input:focus {
+  border-color: #007bc4;
+}
+
+.input input::placeholder,
+.input-livro input::placeholder {
+  color: #94a3b8;
+}
+
+.input label,
+.input-livro p {
+  margin-top: 10px;
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 18px;
+  text-align: left;
+}
+
+#btn-cadastro,
+#btn-buscar-livro,
+#btn-finalizar-emprestimo,
+#btn-limpar-emprestimos {
+  margin-top: 5px;
+  width: 100%;
+  padding: 18px 20px;
+  border: none;
+  border-radius: 18px;
+  background: #007bc4;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  text-transform: uppercase;
+}
+
+#btn-cadastro:hover,
+#btn-buscar-livro:hover,
+#btn-finalizar-emprestimo:hover {
+  background: #005991;
+}
+
+#btn-limpar-emprestimos {
+  background: #e53e3e;
+}
+
+#btn-limpar-emprestimos:hover {
+  background: #c53030;
+}
+
+.clientes-cadastrados,
+.resultados,
+#lista-emprestimos {
+  margin-top: 20px;
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+.registro-cliente,
+.card-livro {
+  background: #f1f1f1;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: left;
+  border-left: 5px solid #007bc4;
+}
+
+.registro-cliente h2,
+.card-livro h3 {
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+  color: #102841;
+}
+
+.registro-cliente .info,
+.card-livro p {
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+
+h1 {
+  font-size: 1.6rem;
+  color: #102841;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: #102841;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.container-cadastro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 450px));
+  gap: 30px;
+  width: 100%;
+  max-width: 1000px;
+  justify-content: center;
+  align-items: start;
+}
+
+.container-emprestimos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 450px));
+  gap: 30px;
+  width: 100%;
+  max-width: 1000px;
+  justify-content: center;
+  align-items: start;
+}

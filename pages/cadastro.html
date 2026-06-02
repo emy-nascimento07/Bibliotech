@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <header class="menu">
+      <b>BiblioTech 📚</b>
+      <nav>
+        <a href="cadastro.html">Clientes</a>
+        <a href="busca.html">Busca</a>
+        <a href="emprestimos.html">Empréstimos</a>
+      </nav>
+    </header>
+
+    <div class="container-cadastro">
+      
+      <div class="pagina">
+        <h1>Painel de clientes</h1>
+        <img src="../docs/images/logo.png" alt="LOGO" class="login-logo" />
+        <div class="login-form">
+          <div class="input">
+            <input type="text" id="nomeLeitor" placeholder="Nome completo" />
+          </div>
+          <div class="input">
+            <input type="text" id="cpf" placeholder="CPF" />
+          </div>
+          <div class="input">
+            <input type="email" id="email" placeholder="E-mail" />
+          </div>
+          <button type="submit" id="btn-cadastro">Cadastrar</button>
+        </div>
+      </div>
+
+      <div class="pagina">
+        <h1>Clientes já cadastrados👤</h1>
+        <div class="clientes-cadastrados">
+          <div id="lista-clientes"></div>
+        </div>
+      </div>
+
+    </div> <script src="../script.js"></script>
+  </body>
+</html>
