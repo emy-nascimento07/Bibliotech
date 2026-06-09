@@ -40,7 +40,7 @@ if (btnLogin) {
         }
 
         if (usuario === 'admin' && senha === 'admin') {
-            window.location.href = '../pages-admin/painel.html';
+            window.location.href = 'pages-admin/painel.html';
             return;
         }
 
@@ -50,10 +50,10 @@ if (btnLogin) {
         if (leitorEncontrado) {
             localStorage.setItem('UsuarioLogado', JSON.stringify(leitorEncontrado));
             alert(`Bem-vindo(a), ${leitorEncontrado.nome}!`);
-            window.location.href = '/pages-leitor/busca.html';
+            window.location.href = 'pages-leitor/busca.html';
         } else {
             alert('Redirecionando para o cadastro...');
-            window.location.href = '/pages-leitor/cadastro.html';
+            window.location.href = 'pages-leitor/cadastro.html';
         }
     });
 }
