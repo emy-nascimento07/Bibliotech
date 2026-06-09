@@ -1,28 +1,77 @@
+// Querys da página de login
+const inputUsuarioLogin = document.getElementById('input-usuario');
+const inputSenhaLogin = document.getElementById('input-senha-login');
+const btnLogin = document.getElementById('btn-login');
 
-const inputLeitorNome = document.querySelector("#nomeLeitor");
-const inputLeitorCpf = document.querySelector("#cpf");
-const inputLeitorEmail = document.querySelector("#email");
-const btnCadastro = document.querySelector("#btn-cadastro");
-const listaUIClientes = document.querySelector("#lista-clientes");
+// Querys da página de cadastro
+const inputNomeCadastro = document.getElementById('nomeLeitor');
+const inputCpf = document.getElementById('cpf');
+const inputEmail = document.getElementById('email');
+const inputSenhaCadastro = document.getElementById('senha-cadastro');
+const btnCadastro = document.getElementById('btn-cadastro');
 
+// Querys da página de empréstimo
+const selectLivros = document.querySelector('#select-livros');
+const btnFinalizarEmprestimo = document.querySelector('#btn-finalizar-emprestimo');
+
+// Querys da página de busca
 const inputTituloBusca = document.querySelector('#inputTitulo');
 const btnBuscarLivro = document.querySelector('#btn-buscar-livro');
 const containerResultados = document.querySelector('.resultados');
 
-const selectLeitores = document.querySelector('#select-leitores');
-const selectLivros = document.querySelector('#select-livros');
-const btnFinalizarEmprestimo = document.querySelector('#btn-finalizar-emprestimo');
+// Querys da página de painel
+const listaUIClientes = document.querySelector("#lista-clientes");
 const listaUIEmprestimos = document.querySelector('#lista-emprestimos');
 const btnLimparEmprestimos = document.querySelector('#btn-limpar-emprestimos');
+const btnLimparClientes = document.querySelector('#btn-limpar-clientes');
+const btnSair = document.querySelector("#btn-sair");
 
-// Cadastro
+// -------------------------------------------------------------------------------------- //
+
+// Função de login
+if (btnLogin) {
+    btnLogin.addEventListener('click', () => {
+        const usuario = inputUsuarioLogin.value.trim();
+        const senha = inputSenhaLogin.value.trim();
+
+        if (usuario === "" || senha === "") {
+            alert("Por favor, preencha todos os campos de login.");
+            return;
+        }
+
+        if (usuario === 'admin' && senha === 'admin') {
+            window.location.href = '../pages-admin/painel.html';
+            return;
+        }
+
+        const clientes = JSON.parse(localStorage.getItem('Clientes') || '[]');
+        const leitorEncontrado = clientes.find(c => (c.nome === usuario || c.email === usuario) && c.senha === senha);
+
+        if (leitorEncontrado) {
+            localStorage.setItem('UsuarioLogado', JSON.stringify(leitorEncontrado));
+            alert(`Bem-vindo(a), ${leitorEncontrado.nome}!`);
+            window.location.href = '../pages-leitor/busca.html';
+        } else {
+            alert('Redirecionando para o cadastro...');
+            window.location.href = '../pages-leitor/cadastro.html';
+        }
+    });
+}
+
+// Função de cadastro
 function renderizarClientes() {
     if (!listaUIClientes) return;
     const clientes = JSON.parse(localStorage.getItem('Clientes') || '[]');
+
+    if (clientes.length === 0) {
+        listaUIClientes.innerHTML = '<p style="color: #64748b; font-style: italic; font-size: 0.9rem;">Nenhum cliente cadastrado.</p>';
+        return;
+    }
+
     listaUIClientes.innerHTML = clientes.map(item => `
-        <div class="registro-cliente">
-            <h2>${item.nome}</h2>
-            <div class="info">
+        <div class="registro-cliente" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 10px; border-left: 4px solid #0284c7; margin-top: 10px; text-align: left;">
+            <h3 style="font-size: 0.95rem; color: #1e293b; margin-bottom: 4px;">${item.nome}</h3>
+            <div class="info" style="font-size: 0.8rem; color: #64748b;">
                 <strong>CPF:</strong> ${item.cpf} <br>
                 <strong>E-mail:</strong> ${item.email}
             </div>
@@ -32,38 +81,48 @@ function renderizarClientes() {
 
 if (btnCadastro) {
     btnCadastro.addEventListener('click', () => {
-        const nome = inputLeitorNome.value.trim();
-        const cpf = inputLeitorCpf.value.trim();
-        const email = inputLeitorEmail.value.trim();
+        if (!inputNomeCadastro || !inputCpf || !inputEmail || !inputSenhaCadastro) return;
+
+        const nome = inputNomeCadastro.value.trim();
+        const cpf = inputCpf.value.trim();
+        const email = inputEmail.value.trim();
+        const senha = inputSenhaCadastro.value.trim();
         const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (nome === '' || nome.length <= 2) {
             alert('O campo nome deve ter mais de 2 letras');
             return;
-        } 
+        }
         if (!regex.test(email)) {
             alert('Insira um e-mail válido');
             return;
-        } 
-        if (!cpf) {
+        }
+        if (cpf === '' || cpf.length !== 11 || !/^\d+$/.test(cpf)) {
             alert('Insira um CPF válido');
             return;
         }
+        if (senha === '' || senha.length < 6) {
+            alert('A senha deve ter pelo menos 6 caracteres');
+            return;
+        }
 
-        const novoCliente = { nome, cpf, email };
+        const novoCliente = { nome, cpf, email, senha };
         const clientesAtuais = JSON.parse(localStorage.getItem('Clientes') || '[]');
         clientesAtuais.unshift(novoCliente);
         localStorage.setItem('Clientes', JSON.stringify(clientesAtuais));
-        
-        inputLeitorNome.value = '';
-        inputLeitorCpf.value = '';
-        inputLeitorEmail.value = '';
 
-        renderizarClientes();
+
+        inputNomeCadastro.value = '';
+        inputCpf.value = '';
+        inputEmail.value = '';
+        inputSenhaCadastro.value = '';
+
+        alert("Sucesso! Cliente cadastrado com sucesso.");
+        window.location.href = '../index.html'; 
     });
 }
 
-// API
+// Função de busca
 async function buscarDadosAPI(titulo) {
     try {
         const buscaFormatada = encodeURIComponent(titulo);
@@ -80,97 +139,90 @@ async function buscarDadosAPI(titulo) {
 function renderizarLivrosBuscados(livros) {
     if (!containerResultados) return;
     if (!livros || livros.length === 0) {
-        containerResultados.innerHTML = '<p>Nenhum livro encontrado.</p>';
+        containerResultados.innerHTML = '<p style="color: #64748b; font-style: italic; font-size: 0.9rem;">Nenhum livro encontrado.</p>';
         return;
     }
 
     containerResultados.innerHTML = livros.map(item => {
         const titulo = item.title || "Título Desconhecido";
         const autores = item.author_name ? item.author_name.join(', ') : "Autor Desconhecido";
-        const capa = item.cover_i 
-            ? `https://covers.openlibrary.org/b/id/${item.cover_i}-M.jpg` 
+        const capa = item.cover_i
+            ? `https://covers.openlibrary.org/b/id/${item.cover_i}-M.jpg`
             : "https://via.placeholder.com/120x180?text=Sem+Capa";
 
-        const tTratado = titulo.replace(/'/g, "\\'");
-        const cTratada = capa.replace(/'/g, "\\'");
+        const tituloTratado = titulo.replace(/'/g, " ");
 
         return `
-            <div class="card-livro" style="display: flex; gap: 10px; background: #f1f1f1; padding: 10px; margin-top: 10px; border-radius: 10px; align-items: center;">
-                <img src="${capa}" style="width: 50px; height: 75px; object-fit: cover; border-radius: 5px;">
+            <div class="card-livro" style="display: flex; gap: 14px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; margin-top: 10px; border-radius: 10px; align-items: center;">
+                <img src="${capa}" style="width: 45px; height: 65px; object-fit: cover; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                 <div style="flex: 1; text-align: left;">
-                    <h3 style="font-size: 1rem;">${titulo}</h3>
-                    <p style="font-size: 0.85rem; color: #666;">${autores}</p>
+                    <h3 style="font-size: 0.95rem; color: #1e293b; margin: 0 0 4px 0;">${titulo}</h3>
+                    <p style="font-size: 0.8rem; color: #64748b; margin: 0;">${autores}</p>
                 </div>
-                <button onclick="selecionarLivroEAvancar('${tTratado}', '${cTratada}')" style="width: auto; padding: 5px 10px; font-size: 0.8rem;">Selecionar</button>
+                <button onclick="selecionarLivroEAvancar('${tituloTratado}', '${capa}')" style="width: auto; padding: 6px 12px; font-size: 0.8rem; background: #e2e8f0; color: #334155; border: none; border-radius: 6px; cursor: pointer; font-weight:600;">Selecionar</button>
             </div>
         `;
     }).join('');
 }
 
-function selecionarLivroEAvancar(titulo, capa) {
-    const livroEscolhido = { titulo, capa };
-    
-    localStorage.setItem('LivroSelecionadoProvisorio', JSON.stringify(livroEscolhido));
-
-    const livrosConsultados = JSON.parse(localStorage.getItem('HistorialLivros') || '[]');
-    const jaExiste = livrosConsultados.some(l => l.titulo === titulo);
-    if (!jaExiste) {
-        livrosConsultados.push(livroEscolhido);
-        localStorage.setItem('HistorialLivros', JSON.stringify(livrosConsultados));
-    }
-
-    // Redireciona 
-    window.location.href = 'emprestimos.html';
+window.selecionarLivroEAvancar = function (titulo, capa) {
+    localStorage.setItem('LivroSelecionadoProvisorio', `${titulo}|${capa}`);
+    window.location.href = 'emprestimos.html'; 
 }
 
 if (btnBuscarLivro) {
     btnBuscarLivro.addEventListener('click', async () => {
+        if (!inputTituloBusca) return;
         const termo = inputTituloBusca.value.trim();
         if (termo === '') {
             alert('Digite um título para buscar!');
             return;
         }
-        containerResultados.innerHTML = '<p>Buscando na Open Library...</p>';
+        containerResultados.innerHTML = '<p style="color: #64748b; font-style: italic; font-size: 0.9rem;">Buscando na Open Library...</p>';
         const livros = await buscarDadosAPI(termo);
         renderizarLivrosBuscados(livros);
     });
 }
 
-// Empréstimos
+// Função de empréstimo
 function carregarDadosSelects() {
-    if (!selectLeitores || !selectLivros) return;
+    if (selectLivros) {
+        const provisorio = localStorage.getItem('LivroSelecionadoProvisorio');
 
-    const clientes = JSON.parse(localStorage.getItem('Clientes') || '[]');
-    selectLeitores.innerHTML = '<option value="">Selecione o cliente</option>' + 
-        clientes.map(c => `<option value="${c.nome}">${c.nome}</option>`).join('');
-
-    const livros = JSON.parse(localStorage.getItem('HistorialLivros') || '[]');
-    const ultimoSelecionado = JSON.parse(localStorage.getItem('LivroSelecionadoProvisorio'));
-
-    selectLivros.innerHTML = '<option value="">Selecione o livro</option>' + 
-        livros.map(l => {
-            const marcasSelecionado = (ultimoSelecionado && l.titulo === ultimoSelecionado.titulo) ? 'selected' : '';
-            return `<option value="${l.titulo}" ${marcasSelecionado}>${l.titulo}</option>`;
-        }).join('');
+        if (provisorio) {
+            const partes = provisorio.split('|');
+            const titulo = partes[0];
+            selectLivros.innerHTML = `
+                <option value="${provisorio}" selected>${titulo}</option>
+                <option value="">-- Selecionar outro livro --</option>
+            `;
+        } else {
+            selectLivros.innerHTML = '<option value="">Nenhum livro selecionado. Vá para a busca.</option>';
+        }
+    }
 }
 
 if (btnFinalizarEmprestimo) {
     btnFinalizarEmprestimo.addEventListener('click', () => {
-        const nomeCliente = selectLeitores.value;
-        const tituloLivro = selectLivros.value;
+        const usuarioLogado = JSON.parse(localStorage.getItem('UsuarioLogado'));
 
-        if (nomeCliente === "") {
-            alert("Selecione um cliente da lista!");
-            return;
-        }
-        if (tituloLivro === "") {
-            alert("Selecione um livro da lista!");
+        if (!usuarioLogado) {
+            alert("Erro: Faça login para poder solicitar empréstimos.");
+            window.location.href = '../index.html';
             return;
         }
 
-        const livros = JSON.parse(localStorage.getItem('HistorialLivros') || '[]');
-        const livroCompleto = livros.find(l => l.titulo === tituloLivro);
-        const fotoCapa = livroCompleto ? livroCompleto.capa : "https://via.placeholder.com/120x180?text=Sem+Capa";
+        const nomeCliente = usuarioLogado.nome;
+        const valorSelect = selectLivros.value;
+
+        if (valorSelect === "") {
+            alert("Selecione um livro válido!");
+            return;
+        }
+
+        const partes = valorSelect.split('|');
+        const tituloLivro = partes[0];
+        const fotoCapa = partes[1] || "https://via.placeholder.com/120x180?text=Livro";
 
         const dataDevolucao = new Date();
         dataDevolucao.setDate(dataDevolucao.getDate() + 7);
@@ -186,11 +238,10 @@ if (btnFinalizarEmprestimo) {
         emprestimosAtuais.unshift(novoEmprestimo);
         localStorage.setItem('EmprestimosAtivos', JSON.stringify(emprestimosAtuais));
 
-        selectLeitores.value = "";
-        selectLivros.value = "";
+        selectLivros.innerHTML = '<option value="">Nenhum livro selecionado</option>';
         localStorage.removeItem('LivroSelecionadoProvisorio');
 
-        alert("Empréstimo Registrado com Sucesso!");
+        alert(`Empréstimo registrado com sucesso para ${nomeCliente}!`);
         renderizarEmprestimosAtivos();
     });
 }
@@ -200,18 +251,18 @@ function renderizarEmprestimosAtivos() {
     const emprestimos = JSON.parse(localStorage.getItem('EmprestimosAtivos') || '[]');
 
     if (emprestimos.length === 0) {
-        listaUIEmprestimos.innerHTML = '<p>Nenhum empréstimo ativo no momento.</p>';
+        listaUIEmprestimos.innerHTML = '<p style="color: #64748b; font-style: italic; font-size: 0.9rem;">Nenhum empréstimo ativo no momento.</p>';
         return;
     }
 
     listaUIEmprestimos.innerHTML = emprestimos.map(item => `
-        <div class="registro-cliente" style="display: flex; gap: 15px; align-items: center; background: #f1f1f1; margin-top: 10px;">
-            <img src="${item.fotoCapa}" style="width: 45px; height: 65px; object-fit: cover; border-radius: 4px;">
-            <div>
-                <h2 style="font-size: 1rem; margin: 0;">${item.titulo}</h2>
-                <div class="info">
+        <div class="registro-cliente" style="display: flex; gap: 14px; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; margin-top: 10px; border-radius: 10px; border-left: 4px solid #10b981; text-align: left;">
+            <img src="${item.fotoCapa}" style="width: 42px; height: 58px; object-fit: cover; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <div style="flex: 1;">
+                <h3 style="font-size: 0.95rem; color: #1e293b; margin: 0 0 4px 0;">${item.titulo}</h3>
+                <div class="info" style="font-size: 0.8rem; color: #64748b;">
                     <strong>Leitor:</strong> ${item.nome} <br>
-                    <small style="color: #e53e3e; font-weight: bold;">Devolução: ${item.dataDevolucao}</small>
+                    <span style="color: #ef4444; font-weight: 600;">Devolução: ${item.dataDevolucao}</span>
                 </div>
             </div>
         </div>
@@ -225,7 +276,13 @@ if (btnLimparEmprestimos) {
     });
 }
 
-// Sincroniza e renderiza os dados sempre que a página carrega
+if (btnLimparClientes) {
+    btnLimparClientes.addEventListener('click', () => {
+        localStorage.removeItem('Clientes');
+        renderizarClientes();
+    });
+}
+
 function atualizarTudo() {
     renderizarClientes();
     carregarDadosSelects();

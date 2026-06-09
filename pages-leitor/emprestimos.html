@@ -10,43 +10,27 @@
     <header class="menu">
       <b>BiblioTech 📚</b>
       <nav>
-        <a href="../index.html">Clientes</a>
         <a href="busca.html">Busca</a>
         <a href="emprestimos.html">Empréstimos</a>
+        <a href="../index.html" id="btn-sair">Sair</a>
       </nav>
     </header>
     
     <div class="container-emprestimos">
-
       <div class="pagina">
-        <h1>Empréstimo</h1>
+        <h1>Finalizar Empréstimo</h1>
 
         <div class="input-livro" style="margin-top: 15px">
-          <p>Selecione o cliente</p>
-          <select id="select-leitores">
-            <option value="">Selecione o cliente</option>
-          </select>
-        </div>
-
-        <div class="input-livro" style="margin-top: 15px">
-          <p>Selecione o livro</p>
+          <p>Selecione o livro desejado:</p>
           <select id="select-livros">
             <option value="">Selecione o livro</option>
           </select>
         </div>
 
-        <button id="btn-finalizar-emprestimo">Confirmar Empréstimo</button>
+        <button id="btn-finalizar-emprestimo" style="margin-top: 20px;">Confirmar Empréstimo</button>
       </div>
-
-      <div class="pagina">
-        <h2>📚 Empréstimos Ativos</h2>
-        <div id="lista-emprestimos"></div>
-
-        <button id="btn-limpar-emprestimos" style="margin-top: 20px; background: #e53e3e">
-          Limpar Histórico
-        </button>
-      </div>
-
-    </div> <script src="../script.js"></script>
+    </div> 
+    
+    <script src="../script.js"></script>
   </body>
 </html>
