@@ -28,7 +28,6 @@ const btnSair = document.querySelector("#btn-sair");
 
 // -------------------------------------------------------------------------------------- //
 
-// Função de login
 if (btnLogin) {
     btnLogin.addEventListener('click', () => {
         const usuario = inputUsuarioLogin.value.trim();
@@ -52,13 +51,12 @@ if (btnLogin) {
             alert(`Bem-vindo(a), ${leitorEncontrado.nome}!`);
             window.location.href = 'pages-leitor/busca.html';
         } else {
-            alert('Redirecionando para o cadastro...');
+            alert('Usuário não encontrado. Redirecionando para o cadastro...');
             window.location.href = 'pages-leitor/cadastro.html';
         }
     });
 }
 
-// Função de cadastro
 function renderizarClientes() {
     if (!listaUIClientes) return;
     const clientes = JSON.parse(localStorage.getItem('Clientes') || '[]');
@@ -111,7 +109,6 @@ if (btnCadastro) {
         clientesAtuais.unshift(novoCliente);
         localStorage.setItem('Clientes', JSON.stringify(clientesAtuais));
 
-
         inputNomeCadastro.value = '';
         inputCpf.value = '';
         inputEmail.value = '';
@@ -122,7 +119,6 @@ if (btnCadastro) {
     });
 }
 
-// Função de busca
 async function buscarDadosAPI(titulo) {
     try {
         const buscaFormatada = encodeURIComponent(titulo);
@@ -159,7 +155,7 @@ function renderizarLivrosBuscados(livros) {
                     <h3 style="font-size: 0.95rem; color: #1e293b; margin: 0 0 4px 0;">${titulo}</h3>
                     <p style="font-size: 0.8rem; color: #64748b; margin: 0;">${autores}</p>
                 </div>
-                <button onclick="selecionarLivroEAvancar('${tituloTratado}', '${capa}')" style="width: auto; padding: 6px 12px; font-size: 0.8rem; background: #e2e8f0; color: #334155; border: none; border-radius: 6px; cursor: pointer; font-weight:600;">Selecionar</button>
+                <button onclick="selecionarLivroEAvancar('${tituloTratado}', '${capa}')" style="width: auto; padding: 6px 12px; font-size: 0.8rem; background: #007bc4; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; font-weight:600;">Selecionar</button>
             </div>
         `;
     }).join('');
@@ -184,7 +180,6 @@ if (btnBuscarLivro) {
     });
 }
 
-// Função de empréstimo
 function carregarDadosSelects() {
     if (selectLivros) {
         const provisorio = localStorage.getItem('LivroSelecionadoProvisorio');
@@ -280,6 +275,12 @@ if (btnLimparClientes) {
     btnLimparClientes.addEventListener('click', () => {
         localStorage.removeItem('Clientes');
         renderizarClientes();
+    });
+}
+
+if (btnSair) {
+    btnSair.addEventListener('click', () => {
+        localStorage.removeItem('UsuarioLogado');
     });
 }
 
