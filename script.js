@@ -40,7 +40,7 @@ if (btnLogin) {
         }
 
         if (usuario === 'admin' && senha === 'admin') {
-            window.location.href = '../pages-admin/painel.html';
+            window.location.href = './pages-admin/painel.html';
             return;
         }
 
